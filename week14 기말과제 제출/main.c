@@ -1,4 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -17,7 +16,7 @@ double getAverage(int arr[], int size);
 int main() {
     int data[SIZE];
 
-    srand((unsigned int)time(0));
+    srand(time(0));
 
     generateRandom(data, SIZE);
 
@@ -91,21 +90,21 @@ int findMin(int arr[], int size) {
 }
 
 void printMultiplesOf10(int arr[], int size) {
-    int found = 0;
+    int count = 0;
     for (int i = 0; i < size; i++) {
         if (arr[i] % 10 == 0 && arr[i] != 0) {
             printf("%d ", arr[i]);
-            found = 1;
+            count++;
         }
     }
-    if (!found) {
+    if (count == 0) {
         printf("없음");
     }
     printf("\n");
 }
 
 double getAverage(int arr[], int size) {
-    long long sum = 0;
+    int sum = 0;
     for (int i = 0; i < size; i++) {
         sum += arr[i];
     }
